@@ -7,6 +7,20 @@ This repository extracts license-plate crops from a video source and evaluates m
 3. Run `run_all_ocr.py` to execute EasyOCR, PaddleOCR, Tesseract, and OpenAI Vision against the collected images and consolidate the predictions into a CSV for comparison.
 4. Inspect results (for example with spreadsheets or the provided helpers) to determine which OCR engine performs best for your use case.
 
+## TL;DR
+
+- **What it is:** compares OCR engines (EasyOCR, PaddleOCR, Tesseract and OpenAI Vision) on license-plate crops that a YOLO detector extracts from a video.
+- **Set up:**
+  ```bash
+  git clone https://github.com/jpfranca-br/compare_ocr.git && cd compare_ocr
+  python -m venv .venv && source .venv/bin/activate
+  pip install -r requirements.txt
+  sudo apt install tesseract-ocr        # only for the Tesseract backend
+  export OPENAI_API_KEY=sk-...          # only for OpenAI Vision
+  ```
+- **Add your files:** YOLO plate weights in `models/license.pt` and a video in `video/`.
+- **Run:** `python capture.py` saves the plate crops in `plates/`. Then `python run_all_ocr.py --in plates --out csv/combined_ocr.csv` writes one CSV with every engine's reading side by side.
+
 ---
 
 ## Repository layout
@@ -44,7 +58,7 @@ This repository extracts license-plate crops from a video source and evaluates m
 
 1. Clone the repository and enter it:
    ```bash
-   git clone <your fork or clone URL>
+   git clone https://github.com/jpfranca-br/compare_ocr.git
    cd compare_ocr
    ```
 
